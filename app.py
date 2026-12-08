@@ -161,7 +161,6 @@ class MusicWindow(QMainWindow):
         self.thumbnail_network = QNetworkAccessManager(self)
         self.result_items = {}
         self.setWindowTitle(APP_TITLE)
-        self.setWindowIcon(QIcon(str(ICON_PATH)))
         self.motion_elapsed = QElapsedTimer()
         self.motion_elapsed.start()
         self.motion_timer = QTimer(self, interval=40)
@@ -178,6 +177,10 @@ class MusicWindow(QMainWindow):
         header = QHBoxLayout()
         self.brand_mark = WaveMark()
         self.brand_mark.setFixedSize(43, 43)
+        icon = QIcon(str(ICON_PATH))
+        if icon.isNull():
+            icon = QIcon(self.brand_mark.grab())
+        self.setWindowIcon(icon)
         header.addWidget(self.brand_mark)
         header.addSpacing(6)
         header.addWidget(heading)

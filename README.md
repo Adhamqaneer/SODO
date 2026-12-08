@@ -1,12 +1,10 @@
 # SODO
 
-تطبيق Windows للبحث عن أغنية أو فنان وتشغيل النتائج داخل التطبيق أو تنزيلها بصيغة MP3. اختيار مجلد الحفظ يدعم المجلدات الموجودة على فلاشة ويتذكّر آخر مجلد اخترته.
+SODO is a Windows app for finding songs on YouTube, playing them inside the app, and downloading them as MP3 files. You can save downloads to a local folder or a USB drive. SODO remembers the last folder you used.
 
-## التشغيل
+## Getting started
 
-إذا كانت بيئة التشغيل المحلية موجودة في `.runtime`، افتح `Launch MusicDesk.cmd` من مجلد المشروع.
-
-على جهاز جديد، استخدم نسخة Windows من Python ‏3.11 أو أحدث، وأضف `ffmpeg` و`deno` أو `node` إلى `PATH`. ثبّت مكتبات Python داخل بيئة المشروع من PowerShell.
+Install Python 3.11 or later and put FFmpeg and either Deno or Node.js on your PATH. Open PowerShell in the project folder and run:
 
 ```powershell
 py -3 -m venv .venv
@@ -14,12 +12,12 @@ py -3 -m venv .venv
 & .\.venv\Scripts\python.exe .\app.py
 ```
 
-## النسخة الأولى
+After setup, you can also open `Launch MusicDesk.cmd` to start the app.
 
-- واجهة عربية واتجاه RTL، وبحث بالعربية والإنجليزية يعرض أول 20 نتيجة مع صورة الغلاف والقناة والمدة عند توفرها.
-- تشغيل YouTube في نفس النافذة. زر «تشغيل» يفتح صفحة الفيديو داخل التطبيق باستخدام Qt WebEngine.
-- تنزيل ملف واحد في كل مرة مع تقدّم وإلغاء. تُضمَّن صورة YouTube كغلاف داخل ملف MP3. لتنزيل الغلاف لملف قديم، اختَر النتيجة نفسها ومجلد الحفظ السابق.
-- «مكتبتي» تحفظ مسارات الملفات المنزّلة والمستوردة وتتيح تشغيلها بدون إنترنت بالأزرار بجانب كل أغنية.
-- لاستيراد مجموعة أغانيك الحالية، اختَر «استيراد مجلد» من «مكتبتي». قبل التنزيل، يفحص التطبيق المكتبة وينبّهك إذا وجد نفس معرّف YouTube أو تطابقًا محتملًا حسب الاسم والفنان.
+## Features
 
-لتشغيل اختبارات منطق البحث وأسماء الملفات، شغّل `python -m unittest discover -s tests` من مجلد المشروع باستخدام نفس بيئة Python.
+- Search in Arabic or English. Results show artwork, the channel, and the duration when available.
+- Play YouTube videos in the app or download MP3 files using the buttons beside each result.
+- Download one track at a time, with progress and cancellation. SODO embeds the YouTube thumbnail in the MP3. To add missing artwork to an existing download, select the same result and save folder again.
+- Import existing audio files or an entire folder into My Library (`مكتبتي`). Play local tracks offline with the controls next to each song.
+- Get a duplicate warning before downloading when a track matches a YouTube ID or appears to match a song already in your library.
